@@ -308,7 +308,7 @@ footer .lk{display:flex;flex-wrap:wrap;gap:6px 18px}
 {
 /* ===== Settings Taylor and Greg can edit ===== */
 /* Calendly: paste Taylor's new 716 owner-call link into CAL716_OWNER and her Lynx design-consult link into CAL716_LYNX. Empty = fall back. */
-const CAL716_OWNER='',CAL716_LYNX='';
+const CAL716_OWNER='https://calendly.com/taylor-716vacationrentals/716-owner-consult',CAL716_LYNX='https://calendly.com/taylor-716vacationrentals/lynx-redesign-walkthrough';
 const CAL=CAL716_OWNER||'https://calendly.com/greg716realty/15-minute-vrcall',CAL_LYNX=CAL716_LYNX||CAL;
 document.querySelectorAll('#cal1,#cal2').forEach(a=>{a.href=CAL});
 /* Google address suggestions: paste a Google Maps Platform browser key with the Places API (New) turned on,
@@ -383,8 +383,15 @@ let LAST='';
 /* ===== public records: NYS tax parcels (38 counties incl. Erie and Chautauqua; Cattaraugus isn't published). Quietly skipped when nothing is found. ===== */
 const REC_URL='https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcels_Public/MapServer/1/query';
 const PCLASS=c=>{c=String(c||'');if(c==='210')return'House';if(c==='260')return'Cabin or chalet';if(/^(220|230|280|411)/.test(c))return'Apartment or multi-unit';return c?'Other':''};
-let recFor='';
+let recFor='',LOCAL=null;
+/* Counties missing from the NYS layer (Cattaraugus/Ellicottville): records from an assessor roll we obtain, in data/local-parcels.json as
+   [{"a":"14 rockwell ave ellicottville","beds":3,"baths":2,"sqft":1800,"yr":1985,"cls":"210","pid":"046001 ...","county":"Cattaraugus"}]. Empty until then. */
+const normA=x=>String(x||'').toLowerCase().replace(/[.,#]/g,' ').replace(/\b(street|st)\b/g,'st').replace(/\b(avenue|ave)\b/g,'ave').replace(/\b(road|rd)\b/g,'rd').replace(/\b(drive|dr)\b/g,'dr').replace(/\b(lane|ln)\b/g,'ln').replace(/\b(ny|new york|usa|\d{5})\b/g,'').replace(/\s+/g,' ').trim();
+async function localRec(addr){try{if(!LOCAL){const r=await fetch('data/local-parcels.json',{cache:'no-cache'});LOCAL=r.ok?await r.json():[]}
+ const k=normA(addr);if(!k)return null;const h=LOCAL.find(x=>x&&x.a&&(k.startsWith(x.a)||x.a.startsWith(k)));if(!h)return null;
+ const n=v=>{v=parseFloat(v);return v>0&&v<1e6?Math.round(v):''};return{beds:n(h.beds),baths:n(h.baths),sqft:n(h.sqft),yr:n(h.yr),type:PCLASS(h.cls),pid:String(h.pid||'').slice(0,40),county:String(h.county||'').slice(0,40),src:'town assessment roll'}}catch(e){return null}}
 async function lookupRecords(addr){if(!addr||recFor===addr)return;recFor=addr;ST.rec=null;
+ const loc=await localRec(addr);if(loc&&recFor===addr){ST.rec=loc;if(!$('result').hidden)render();return}
  try{const ac=new AbortController();setTimeout(()=>ac.abort(),9000);
   const g=await(await fetch('https://photon.komoot.io/api/?limit=1&lang=en&lat=42.3&lon=-79.0&q='+encodeURIComponent(addr),{signal:ac.signal})).json();
   const f=(g.features||[])[0];if(!f||!f.geometry||(f.properties||{}).countrycode!=='US')return;const[lon,lat]=f.geometry.coordinates;
@@ -395,7 +402,7 @@ async function lookupRecords(addr){if(!addr||recFor===addr)return;recFor=addr;ST
   if(!$('result').hidden)render()}catch(e){}}
 function recNote(){const r=ST.rec;if(!r||!(r.beds||r.baths||r.sqft||r.yr))return'';
  const bits=[r.beds&&r.beds+' bed',r.baths&&r.baths+' full bath',r.sqft&&r.sqft.toLocaleString('en-US')+' sq ft',r.yr&&'built '+r.yr].filter(Boolean).join(' · ');
- return `<div class="gap"><b>From county records</b><p class="note" style="font-size:14.5px;margin-top:4px">${esc(bits)}${r.county?' ('+esc(r.county)+' County, NYS tax parcels)':''}. We fill these into your request. Fix anything that's off.</p>${r.beds&&r.beds<=5&&r.beds!==ST.beds?`<div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-usebeds="${r.beds}">Use ${r.beds} bedrooms</button></div>`:''}</div>`}
+ return `<div class="gap"><b>From county records</b><p class="note" style="font-size:14.5px;margin-top:4px">${esc(bits)}${r.county?' ('+esc(r.county)+' County, '+esc(r.src||'NYS tax parcels')+')':''}. We fill these into your request. Fix anything that's off.</p>${r.beds&&r.beds<=5&&r.beds!==ST.beds?`<div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-usebeds="${r.beds}">Use ${r.beds} bedrooms</button></div>`:''}</div>`}
 function render(){
  const M=MK[ST.t],b=ST.beds,[lo,hi]=rangeFor(ST.t,b,ST.w);
  $('rAddr').textContent=ST.addr||'Your home';
@@ -472,7 +479,7 @@ const TIER_TXT={free:'Free Revenue Analysis',report:'Revenue Maximizer Report ($
 const ASKED={staging:'Virtual staging (quoted for your home)',consult:'Interior design consultation (quoted for your home)'};
 /* field names are the request form's hidden fields; see owners-site/tally-field-map.md */
 function reqFields(tier,asked){const r=(ST.addr&&ST.rec)||{},est=ST.addr?LAST:'';
- return{tier,site_address:ST.addr,site_bedrooms:ST.addr?ST.beds:'',site_full_baths:r.baths,site_sqft:r.sqft,site_year_built:r.yr,site_property_type:r.type,parcel_id:r.pid,records_source:r.pid?'NYS tax parcels'+(r.county?' ('+r.county+' County)':''):'',
+ return{tier,site_address:ST.addr,site_bedrooms:ST.addr?ST.beds:'',site_full_baths:r.baths,site_sqft:r.sqft,site_year_built:r.yr,site_property_type:r.type,parcel_id:r.pid,records_source:r.pid?(r.src||'NYS tax parcels')+(r.county?' ('+r.county+' County)':''):'',
   site_listed:ST.l==='yes'?"Yes, it's live now":'',site_name:NAME,estimate:asked?('Asked for: '+asked+(est?'. '+est:'')):est,source:SRC}}
 (()=>{const sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.async=true;document.head.appendChild(sc)})();
 function openTally(id,fields){const f={};for(const[k,v] of Object.entries(fields))if(v!==''&&v!=null)f[k]=String(v).slice(0,300);
