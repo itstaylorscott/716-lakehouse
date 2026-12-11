@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owners · 716 Vacation Rentals × Lynx Design</title>
+<meta name="claude:search" content="An owner-facing website for a Western New York vacation rental management company. Owners enter their property address to get a free earnings snapshot from public short-term rental market data, then can order a paid market report or a photo-based interior design reimagination. Dark page with lime green accents, a village aerial hero, a carousel of managed homes, plans, FAQ and brokerage notices. Similar to an AirDNA-style rental estimator combined with a property management landing page.">
+<meta name="description" content="See what your Ellicottville, Buffalo or Chautauqua Lake home should earn as a vacation rental. Free earnings snapshot from 716 Vacation Rentals, with design by Lynx Design.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="img/icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a local operator talking straight to an owner; numbers first, no hype
+   IDEA: the owner's statement — address at the top, what it books, what it could book, what to do next
+   PICTURE: the Ellicottville village aerial with the address bar sitting on it; the result as a large range bar
+   COLOUR and TYPE: 716 black #0B0B0B, lime #8BD728, white; Montserrat (the wordmark's face) + Inter
+   LAYOUT: brand bar, hero + address, result, why 716, homes, reports (3 tiers), plans, team, FAQ, notices */
+:root{color-scheme:dark;--bg:#0B0B0B;--card:#151515;--card2:#1c1c1c;--ink:#F4F4F1;--mute:#A9AAA4;--line:#2C2C2A;--lime:#8BD728;--lime2:#6FB01A;--warn:#F2B544}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}h3{font-size:19px;font-weight:700}
+a{color:var(--lime)}p{margin:0}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin-top:10px}
+.btn{appearance:none;border:0;border-radius:999px;padding:0 22px;min-height:48px;font:700 15px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;background:var(--lime);color:#0B0B0B}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid #3b3b38}.btn:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#0f0f0f;border:1px solid #34342f;border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600}label small{font-weight:400;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);line-height:1.5}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:1300px}
+.lock{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mute);flex:none}
+.lock .l716{height:34px;width:auto}.lock .lx{height:40px;width:auto}.lock i{font-style:normal;font-size:18px;color:var(--mute)}
+.nav{display:flex;gap:4px 18px;margin-left:auto;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500}
+.nav .btn{min-height:42px;padding:0 16px;font-size:14px}
+@media(max-width:900px){.nav a:not(.btn){display:none}}
+@media(max-width:480px){.lock .l716{height:24px}.lock .lx{height:30px}.nav .btn{padding:0 12px;font-size:13px}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="lock" href="#top" aria-label="716 Vacation Rentals and Lynx Design"><img class="l716" src="img/logo-white.png" alt="716 Vacation Rentals"><i aria-hidden="true">×</i><img class="lx" src="img/lynx.png" alt="Lynx Design"></a>
+ <nav class="nav" aria-label="Sections"><a href="#why">Why 716</a><a href="#homes">Homes</a><a href="#reports">Reports</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a class="btn" href="#check">Check my home</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;padding:clamp(90px,14vh,160px) max(5vw,16px) clamp(28px,5vw,56px);background:#111 url(img/aerial.jpg) center 30%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,11,.15) 0%,rgba(11,11,11,.35) 40%,rgba(11,11,11,.94) 88%)}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;max-width:17ch;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero .hi{color:var(--lime);font:700 15px Inter,sans-serif;margin-bottom:12px}
+.hero .lead{color:#e3e3de;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.addr{margin-top:22px;background:rgba(17,17,17,.94);border:1px solid #33332f;border-radius:20px;padding:14px;display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,.8fr) auto;gap:10px;align-items:end;max-width:900px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.addr .btn{min-height:48px}
+.sug{position:relative}.sug ul{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:6px;background:#141414;border:1px solid #34342f;border-radius:12px;max-height:260px;overflow:auto}
+.sug li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}.sug li[aria-selected=true],.sug li:hover{background:#232323}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;color:#d6d6d0;font-size:14px}.trust b{color:var(--lime)}
+@media(max-width:700px){.addr{grid-template-columns:1fr 1fr}.addr .a1{grid-column:1/-1}.addr .btn{grid-column:1/-1}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap" style="width:100%">
+  <p class="hi" id="hello">For Western New York vacation home owners</p>
+  <h1>See what your home should be earning as a vacation rental.</h1>
+  <p class="lead">Type your address. In about 30 seconds you get a free earnings snapshot built from public short-term rental market data, then the option to go deeper.</p>
+  <form class="addr" id="check" autocomplete="off" novalidate>
+   <label class="a1 sug">Property address
+    <input id="aIn" name="address" placeholder="Start typing, e.g. 14 Rockwell Ave, Ellicottville NY" maxlength="160" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="aList">
+    <ul id="aList" role="listbox" hidden></ul>
+   </label>
+   <label>Bedrooms<select id="bIn"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 or more</option></select></label>
+   <button class="btn" type="submit">Show my earnings</button>
+  </form>
+  <div class="trust"><span><b>Free</b> · no sign-up to see it</span><span><b>Locally owned</b> · not a franchise</span><span><b>Licensed and insured</b></span></div>
+ </div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,26px)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.f2 .w{grid-column:1/-1}
+.kick{font-size:13.5px;color:var(--mute)}
+.big{font:800 clamp(36px,6vw,58px)/1 Montserrat,sans-serif;color:var(--lime);white-space:nowrap;margin:8px 0 6px;display:block}
+.bar{position:relative;height:16px;background:#262624;border-radius:9px;margin:26px 0 10px}
+.bar .rg{position:absolute;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#4f7f12,var(--lime))}
+.bar .me{position:absolute;top:-8px;width:5px;height:32px;border-radius:3px;background:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mute)}.k{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kp div{background:var(--card2);border-radius:14px;padding:12px}.kp b{display:block;font:700 20px Montserrat,sans-serif;white-space:nowrap}.kp span{font-size:12.5px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mute);font-weight:600;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--line)}td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap;padding-left:10px}
+.gap{margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#101410}
+.gap.low{border-color:var(--warn);background:#16130b}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:860px){.res{grid-template-columns:1fr}}
+@media(max-width:520px){.f2{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="result" hidden>
+ <div class="wrap res">
+  <div class="card">
+   <p class="kick">Your free snapshot</p>
+   <h2 id="rAddr" style="font-size:clamp(24px,3vw,32px);margin-top:4px">Your home</h2>
+   <div class="f2">
+    <label class="w">Market<select id="tIn"></select></label>
+    <label>On the water?<select id="wIn"><option value="no">No</option><option value="view">Lake view or access</option><option value="yes">Lakefront</option></select></label>
+    <label>Rented to guests now?<select id="lIn"><option value="no">Not yet</option><option value="yes">Yes</option></select></label>
+    <label class="w" id="revL" hidden>Booked in the last 12 months ($) <small>From your Airbnb or Vrbo earnings page, before fees</small><input id="rIn" type="number" inputmode="numeric" min="0" max="2000000" step="100" placeholder="e.g. 32000"></label>
+   </div>
+   <p class="note" style="margin-top:14px">Change anything above and the numbers update. Nothing you type here is sent anywhere until you choose to send it.</p>
+  </div>
+  <div class="card" id="out" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
+.save{max-width:1200px;margin:0 auto}
+.save .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm .w{grid-column:1/-1}
+.chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13.5px;color:var(--mute)}.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--lime);margin-top:1px}
+.msg{font-size:14px;margin-top:10px}.msg.ok{color:var(--lime)}.msg.err{color:var(--warn)}
+@media(max-width:860px){.save .card{grid-template-columns:1fr}}@media(max-width:520px){.fm{grid-template-columns:1fr}}
+</style>
+<section class="band" id="saveBand" hidden style="padding-top:0">
+ <div class="save"><div class="card">
+  <div><h2 style="font-size:clamp(24px,3vw,32px)">Want this in your inbox, and a real person to walk you through it?</h2><p class="lead" style="font-size:16px">Send it to yourself and we'll follow up once, by email, to offer a free 15-minute call with Greg or Taylor. No pressure, no list selling.</p><div class="row"><button class="btn ghost" type="button" id="dl">Download my snapshot</button><a class="btn ghost" id="cal1" href="https://calendly.com/greg716realty/15-minute-vrcall">Book a 15-minute call</a></div><p class="note" style="margin-top:8px">Booking opens Calendly in a new tab.</p></div>
+  <form id="leadF" name="owner-snapshot" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+   <input type="hidden" name="form-name" value="owner-snapshot"><p hidden><label>Leave blank<input name="bot-field"></label></p>
+   <input type="hidden" name="address"><input type="hidden" name="bedrooms"><input type="hidden" name="market"><input type="hidden" name="water"><input type="hidden" name="listed"><input type="hidden" name="booked_12mo"><input type="hidden" name="estimate"><input type="hidden" name="source">
+   <div class="fm">
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <label class="w">Mobile <small>optional</small><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+    <label class="w chk"><input type="checkbox" name="consent" value="yes" required><span>Email me my snapshot and one follow-up from 716 Vacation Rentals. I can opt out any time.</span></label>
+   </div>
+   <div class="row"><button class="btn" type="submit">Send me my snapshot</button></div>
+   <p class="msg" id="leadMsg" role="status"></p>
+  </form>
+ </div></div>
+</section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.why b{display:block;font:800 30px Montserrat,sans-serif;color:var(--lime);margin-bottom:4px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.svc div{border-top:2px solid var(--lime);padding:14px 2px 0}.svc p{color:var(--mute);margin-top:6px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:s}
+.steps div{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#0B0B0B;font:800 16px Montserrat,sans-serif;margin-bottom:10px}
+.steps p{color:var(--mute);font-size:15px;margin-top:6px}
+.quote{margin-top:26px;font:600 clamp(18px,2.2vw,22px)/1.4 Montserrat,sans-serif;max-width:46ch}.quote span{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:8px}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}@media(max-width:520px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="why" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Why owners hand us the keys</h2>
+  <p class="lead">716 Vacation Rentals is a full-service vacation rental manager from Buffalo to Ellicottville. We're Western New York locals, not a national franchise, and your home is cared for by people you can meet.</p>
+  <div class="why">
+   <div><b>2015</b>Hosting vacation rentals since</div>
+   <div><b>4.87★</b>Average guest rating across 336 Airbnb reviews on Greg's host profile</div>
+   <div><b>13</b>Homes and suites on our rentals page, Buffalo to Chautauqua Lake</div>
+   <div><b>15 min</b>Free discovery call to set your plan and fee</div>
+  </div>
+  <div class="svc">
+   <div><h3>Marketing</h3><p>Airbnb and direct-booking setup, professional photography and scheduled social media campaigns, with pricing that follows ski weekends, holidays and events.</p></div>
+   <div><h3>Operations</h3><p>Guest messaging, check-ins, reviews and calendar management, so you aren't answering a lockout text at midnight.</p></div>
+   <div><h3>Cleaning and maintenance</h3><p>Turnovers and upkeep handled by our team. Prefer to keep your own cleaner or do some of the work yourself? We build that into your plan.</p></div>
+   <div><h3>Accounting</h3><p>Clear payouts and statements, so you always know what the home earned and what it cost.</p></div>
+  </div>
+  <div class="steps">
+   <div><h3>Discovery call</h3><p>A free 15-minute call. We learn your goals and set a management fee that fits what you need.</p></div>
+   <div><h3>Onboarding documents</h3><p>An offering letter spells out fees, expectations and the management contract before you sign anything.</p></div>
+   <div><h3>Full marketing suite</h3><p>Listing setup, professional photos and a social campaign, then the bookings start.</p></div>
+  </div>
+  <p class="quote">"Greg was also very communicative, helpful, and understanding."<span>Violet, Airbnb guest review, October 2022</span></p>
+ </div>
+</section>
+
+<style>
+.lynx{background:#F3EEE4;color:#141210}
+.lynx .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lynx .lead{color:#4b463e}.lynx h2{color:#141210}.lynx img{width:min(300px,70%);height:auto;display:block}
+.lynx ul{margin:16px 0 0;padding-left:20px;color:#2b2722}.lynx li{margin:6px 0}
+@media(max-width:800px){.lynx .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band lynx" id="design">
+ <div class="wrap">
+  <div><img src="img/lynx.png" alt="Lynx Design"><p class="note" style="color:#5b554b;margin-top:10px">Design partner to 716 Vacation Rentals</p></div>
+  <div>
+   <h2>Hotel-level service, in a home that photographs like one</h2>
+   <p class="lead">Guests who might book a resort for the service get the same care here, with more room. Lynx Design, led by Taylor Scott, handles the side most managers skip: how the home looks, how it's staged and what guests can add to their stay.</p>
+   <ul><li>Room-by-room restaging that raises the nightly rate</li><li>Cover-photo order and listing copy that earns the click</li><li>Add-ons guests pay for: early check-in, late checkout, stocked arrival, local experiences</li><li>Automations that keep cleaners, guests and owners in sync</li></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-top:24px;scrollbar-width:thin}
+.home{flex:0 0 min(320px,82%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.home img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
+.home div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.home p{color:var(--mute);font-size:14.5px}.home a{margin-top:auto;font-weight:700;font-size:14.5px}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}.gnav button{width:46px;min-height:46px;padding:0;border-radius:50%}
+</style>
+<section class="band" id="homes">
+ <div class="wrap">
+  <h2>Homes we manage now</h2>
+  <p class="lead">A few of the homes on our rentals page. Each one is live and taking bookings.</p>
+  <div class="gal" id="gal" tabindex="0" aria-label="Managed homes, scroll sideways"></div>
+  <div class="gnav"><button class="btn ghost" type="button" data-g="-1" aria-label="Previous homes">‹</button><button class="btn ghost" type="button" data-g="1" aria-label="Next homes">›</button></div>
+ </div>
+</section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;position:relative}
+.tier.pick{border:2px solid var(--lime)}
+.tier .badge{position:absolute;top:-12px;left:20px;background:var(--lime);color:#0B0B0B;font:700 12.5px Inter,sans-serif;padding:4px 10px;border-radius:999px}
+.tier .pr{font:800 34px Montserrat,sans-serif;white-space:nowrap}.tier .eta{color:var(--mute);font-size:14px}
+.tier ul{margin:6px 0 10px;padding-left:20px;color:#d9d9d4;font-size:15px}.tier li{margin:5px 0}
+.tier .btn{margin-top:auto}.dsg{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}@media(max-width:900px){#dsgL{grid-template-columns:1fr!important}}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reports" style="background:#101010;border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Three ways to see your home's numbers</h2>
+  <p class="lead">Start free. Go deeper only if you want to. Each level includes the one before it.</p>
+  <div class="tiers" id="tiers"></div>
+  <p class="note" style="margin-top:14px">Paid reports are prepared by Taylor Scott of Lynx Design, using hand-checked comparable listings. Estimates, not guarantees.</p>
+  <h3 style="margin-top:34px;font-size:24px">Or go straight to the design</h3>
+  <p class="lead" style="font-size:16px">Homes that photograph well earn more per night. Pick either one on its own.</p>
+  <div class="tiers" id="dsgL" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+ </div>
+</section>
+
+<style>
+.req .card{max-width:860px;margin:0 auto}
+.drop{border:2px dashed #3a3a35;border-radius:16px;padding:18px;text-align:center;color:var(--mute);cursor:pointer}.drop.on{border-color:var(--lime);color:var(--ink)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.thumbs figure{margin:0;position:relative}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;cursor:pointer;font-size:15px}
+</style>
+<section class="band req" id="request" hidden>
+ <div class="card">
+  <h2 id="reqT" style="font-size:clamp(24px,3vw,32px)">Request your report</h2>
+  <p class="lead" id="reqS" style="font-size:16px"></p>
+  <form id="reqF" name="report-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+   <input type="hidden" name="form-name" value="report-request"><p hidden><label>Leave blank<input name="bot-field"></label></p>
+   <input type="hidden" name="tier"><input type="hidden" name="estimate"><input type="hidden" name="source">
+   <div class="fm" style="margin-top:16px">
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <label>Mobile <small>optional</small><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+    <label>Bedrooms<input name="bedrooms" inputmode="numeric" maxlength="3"></label>
+    <label class="w">Property address<input name="address" maxlength="160" required></label>
+    <label class="w">Listing link <small>if it's already on Airbnb or Vrbo</small><input name="listing" type="url" maxlength="300" placeholder="https://"></label>
+    <label class="w">Anything we should know<textarea name="notes" rows="3" maxlength="1500" placeholder="Timeline, what you'd change, what's frustrating you"></textarea></label>
+   </div>
+   <div id="phBox" hidden style="margin-top:14px">
+    <p style="font-weight:600;font-size:13.5px">Photos of each room <small style="font-weight:400;color:var(--mute)">3 to 10 photos. Listing photos or phone shots both work.</small></p>
+    <div class="drop" id="drop" tabindex="0" role="button">Tap to add photos, or drop them here</div>
+    <input type="file" id="pick" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <div class="thumbs" id="thumbs"></div>
+    <div hidden><input type="file" name="photo1"><input type="file" name="photo2"><input type="file" name="photo3"><input type="file" name="photo4"><input type="file" name="photo5"><input type="file" name="photo6"><input type="file" name="photo7"><input type="file" name="photo8"><input type="file" name="photo9"><input type="file" name="photo10"></div>
+   </div>
+   <label class="chk" style="margin-top:14px"><input type="checkbox" name="consent" value="yes" required><span>Contact me about this report by email or phone. Payment is only taken after we confirm your report.</span></label>
+   <div class="row"><button class="btn" type="submit" id="reqB">Send my request</button><button class="btn ghost" type="button" id="reqX">Cancel</button></div>
+   <p class="msg" id="reqMsg" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.plan b{font:800 44px Montserrat,sans-serif;color:var(--lime);display:block}
+.plan p{color:var(--mute);margin-top:6px}
+.renew{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+.cal{width:84px;border-radius:14px;overflow:hidden;text-align:center;background:#fff;color:#0B0B0B;font-family:Montserrat,sans-serif}.cal span{display:block;background:var(--lime);font:800 13px Montserrat,sans-serif;padding:4px 0}.cal b{display:block;font:800 34px/1.3 Montserrat,sans-serif}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="plans">
+ <div class="wrap">
+  <h2>Simple plans</h2>
+  <p class="lead">Your exact fee is set on the discovery call and depends on what you want us to handle.</p>
+  <div class="plans">
+   <div class="plan"><b>15%</b><h3>Co-host</h3><p>You keep control of the home. We handle guests, messaging and the calendar.</p></div>
+   <div class="plan"><b>20%</b><h3>Full service</h3><p>Listing, pricing, guest care, cleaning coordination, maintenance and reporting. Cleaning and maintenance costs are billed separately.</p></div>
+  </div>
+  <div class="renew"><div class="cal" aria-hidden="true"><span>FEB</span><b>28</b></div><div><h3>Your Town of Ellicottville renewal, handled</h3><p class="note" style="font-size:15px;margin-top:4px">We track the short-term rental license deadline and help you file the renewal on time, so the permit never lapses on you.</p></div></div>
+ </div>
+</section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.pp{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:800 24px Montserrat,sans-serif;background:var(--lime);color:#0B0B0B}.av.lx{background:#F3EEE4}
+.pp p{color:var(--mute);font-size:14.5px}.pp a{font-size:14.5px;overflow-wrap:anywhere}
+@media(max-width:760px){.team{grid-template-columns:1fr}}
+</style>
+<section class="band" id="team" style="background:#101010;border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Who you'll talk to</h2>
+  <div class="team">
+   <div class="pp"><div class="av" aria-hidden="true">GS</div><div><h3>Greg Straus</h3><p>Owner, 716 Vacation Rentals · Buffalo born, hosting since 2015</p><a href="mailto:Hello@716VacationRentals.com">Hello@716VacationRentals.com</a> · <span>716-939-1900</span></div></div>
+   <div class="pp"><div class="av lx" aria-hidden="true">TS</div><div><h3>Taylor Scott</h3><p>New owners, marketing and design · Lynx Design, Jamestown</p><a href="mailto:taylor@716vacationrentals.com">taylor@716vacationrentals.com</a></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.faq{max-width:860px;margin-top:22px}
+.faq details{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;padding:16px 0;font:700 17px Montserrat,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);padding:0 0 16px}
+</style>
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2>Owner questions</h2>
+  <div class="faq" id="faqL"></div>
+  <div class="row" style="margin-top:26px"><a class="btn" href="#check">Check my home</a><a class="btn ghost" href="https://calendly.com/greg716realty/15-minute-vrcall">Book a 15-minute call</a></div>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px max(5vw,16px) 40px;color:var(--mute);font-size:13.5px}
+footer .wrap{display:grid;gap:14px}footer .lg{display:flex;align-items:center;gap:12px;flex-wrap:wrap}footer .lg img{height:30px;width:auto}
+footer .lk{display:flex;flex-wrap:wrap;gap:6px 18px}
+.eho{display:inline-flex;align-items:center;gap:8px}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="lg"><img src="img/logo-white.png" alt="716 Vacation Rentals"><span aria-hidden="true">×</span><img src="img/lynx.png" alt="Lynx Design" style="height:38px"></div>
+  <p><b style="color:var(--ink)">716 Vacation Rentals is a service of Seven One Six Realty (716 Realty), Licensed Real Estate Broker.</b> 1382 Hertel Avenue, Buffalo, NY 14216 · 716-939-1900 · Hello@716VacationRentals.com</p>
+  <div class="lk">
+   <a href="https://dos.ny.gov/system/files/documents/2026/03/dos-2156-nys-housing-and-anti-discrimination-disclosure-form_11.2025.pdf">NYS Housing and Anti-Discrimination Notice</a>
+   <a href="https://716vacationrentals.com/operating-procedure">Standardized Operating Procedures</a>
+   <span class="eho"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 11h3v10h16V11h3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 13h8M8 17h8" stroke="currentColor" stroke-width="2"/></svg>Equal Housing Opportunity</span>
+   <a href="https://716vacationrentals.com/rentals">Book a stay</a>
+   <a href="https://www.instagram.com/716vacationrentals/">Instagram</a>
+   <a href="https://www.facebook.com/profile.php?id=100086617135805">Facebook</a>
+  </div>
+  <p id="srcNote">Earnings figures are estimates from public short-term rental market data (AirROI, BNBCalc, Rabbu, AirDNA, Awning), each measured a little differently over 12-month windows ending between April and October 2026. They are not a promise of income. Not financial, tax or legal advice. Website and earnings tool by Lynx Design.</p>
+  <p>Privacy: what you type into the earnings check stays in your browser. Address suggestions are looked up through Google Maps, or OpenStreetMap's Photon service. If you send us your details, they go only to 716 Vacation Rentals and Lynx Design and are never sold.</p>
+  <p>© 2026 Seven One Six Realty (716 Realty) and Lynx Design. All rights reserved.</p>
+ </div>
+</footer>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40"></div>
+
+<script>
+{
+/* ===== Settings Taylor and Greg can edit ===== */
+const CAL='https://calendly.com/greg716realty/15-minute-vrcall';
+/* Google address suggestions: paste a Google Maps Platform browser key with the Places API (New) turned on,
+   restricted to this site's address. Left empty, suggestions come from OpenStreetMap instead. */
+const GOOGLE_PLACES_KEY='';
+/* Design services offered after the earnings result. price: a number, or '' to say it's quoted after photos. */
+const DESIGN=[
+ {id:'staging',name:'Virtual staging',price:'',eta:'3 business days',blurb:'Send photos of empty or dated rooms. Taylor returns them digitally staged and styled, ready to use in your listing.',photos:true,cta:'Upload photos for staging'},
+ {id:'consult',name:'Interior design consultation',price:'',eta:'Scheduled within a week',blurb:'A one-on-one session with Taylor of Lynx Design, in person or by video: what to change, what to keep and where your budget earns the most.',photos:false,cta:'Request a consultation'}
+];
+const TIERS=[
+ {id:'free',name:'Earnings Snapshot',price:0,eta:'Instant',items:['Typical yearly bookings for homes like yours','Nightly rate and occupancy for your market','How your current bookings compare, if you rent now','The sources behind every number'],cta:'Get my free snapshot'},
+ {id:'report',name:'Full Market Report',price:149,eta:'3 business days',pick:true,pay:'',items:['Everything in the snapshot','5 to 10 hand-checked comparable rentals near you, with rates, occupancy and yearly bookings','A month-by-month projected year and a rate calendar for ski weekends, holidays and events','Your costs and what you keep, self-managed vs. with 716','Short-term vs. long-term rent, side by side','Local permit and stay rules for your address','A free call to walk through it'],cta:'Order the report'},
+ {id:'design',name:'Design Reimagination',price:397,eta:'5 business days',pay:'',items:['Everything in the Full Market Report','Upload photos of each room','Taylor reimagines your rooms: concept, palette and layout changes that raise the rate','Virtual staging of your two key rooms','Restaging options at three budgets','Which photo leads your listing, and in what order','Optional: a full room-by-room design plan with a shopping list, quoted separately'],cta:'Upload photos and order'}
+];
+/* Market data: yearly bookings (lo, hi) for a typical entire home. Ellicottville has bedroom data; others scale by size. */
+const MK={
+ evl:{n:'Ellicottville area',beds:{1:[18400,23700],2:[22700,29700],3:[22300,36100],4:[43500,71500],5:[68800,79100]},adr:'$405',occ:'31.5%',adrB:{1:233,2:300,3:374,4:560,5:749},occB:{1:28,2:28,3:28,4:32,5:36},ls:'188–207',src:[['AirROI, Town of Ellicottville, Nov 2025–Oct 2026','$38.5k avg · 31.5% occ · $405/night','https://www.airroi.com/airbnb-data/united-states/new-york/town-of-ellicottville'],['BNBCalc, Ellicottville, to Oct 2026','by bedroom, incl. cleaning fees','https://www.bnbcalc.com/markets/us/great-valley-ny/neighborhoods/ellicottville']]},
+ buf:{n:'Buffalo',lo:19957,hi:27429,adr:'$187–$263',occ:'about 39%',ls:'560+',src:[['AirROI, Buffalo, Aug 2025–Jul 2026','$20.0k avg · 38.8% occ · $187/night','https://airroi.com/airbnb-data/united-states/new-york/buffalo'],['BNBCalc, Buffalo, last 12 months','$27.4k avg · $263/night incl. cleaning fees','https://www.bnbcalc.com/markets/us/buffalo-ny/neighborhoods/north-buffalo'],['Rabbu, Apr 2026','562 active listings · 30% occ · $161/night','https://rabbu.com/airbnb-data/buffalo-ny']]},
+ bemus:{n:'Bemus Point',lo:30500,hi:38300,adr:'$228–$243',occ:'46–50%',ls:'about 20',src:[['AirDNA, Oct 2026','$30.5k avg · 50% occ · $228/night','https://www.airdna.co/vacation-rental-data/app/us/new-york/bemus-point/overview'],['Rabbu, Apr 2026','$38.3k avg','https://rabbu.com/airbnb-data/bemus-point-ny']]},
+ mayville:{n:'Mayville / Chautauqua',lo:23600,hi:48800,adr:'$316',occ:'27–32%',ls:'90',src:[['Rabbu, Mayville, Apr 2026','$48.8k avg · 27% occ · $316/night','https://rabbu.com/airbnb-data/mayville-ny'],['AirROI, Town of Chautauqua, to Oct 2026','$23.6k avg','https://www.airroi.com/airbnb-data/united-states/new-york/town-of-chautauqua']]},
+ lakewood:{n:'Lakewood',lo:33000,hi:33000,adr:'not published',occ:'about 60%',ls:'—',one:1,src:[['Awning, entire homes, no cleaning fees','$33k avg · 59.7% occ','https://awning.com/a/airbnb-market-data/Lakewood-NY/revenue']]},
+ jamestown:{n:'Jamestown',lo:14400,hi:24600,adr:'$154–$228',occ:'25–40%',ls:'44',src:[['AirROI, Nov 2025–Oct 2026','$14.4k avg · 40% occ · $167/night','https://www.airroi.com/airbnb-data/united-states/new-york/jamestown'],['Rabbu, Apr 2026','2BR $24.6k · 25% occ','https://rabbu.com/airbnb-data/jamestown-ny']]}
+};
+const LAKE={no:[1,1],view:[1.05,1.15],yes:[1.2,1.45]};
+const SIZE={1:[.65,.75],2:[.85,.95],3:[1,1],4:[1.3,1.5],5:[1.6,1.9]};
+const FEE=.20;
+const KEYS=[['evl',/ellicottville|great valley|holimont|mansfield|\b14731\b/i],['bemus',/bemus|\b14712\b/i],['mayville',/mayville|chautauqua|dewittville|\b1475[57]\b|\b14722\b/i],['lakewood',/lakewood|\b14750\b/i],['jamestown',/jamestown|celoron|falconer|\b1470[1-3]\b/i],['buf',/buffalo|amherst|tonawanda|kenmore|cheektowaga|williamsville|hamburg|orchard park|lackawanna|\b142\d\d\b/i]];
+const HOMES=[
+ ['unique-chalet.jpg','Unique Chalet','2,938 sq ft on 2 wooded acres, 2 miles from Ellicottville. Sleeps 24, hot tub, game room.','https://716vacationrentals.com/wildflower-loft'],
+ ['house-on-the-hill.jpg','House on the Hill','Hilltop home 1 mile from the village. 4 bedrooms, sleeps 10.','https://www.airbnb.com/rooms/1253757879797123477'],
+ ['evl-apres.jpg','EVL Après (Creekside)','Accessible ranch, 5 bedrooms, sleeps 11, near Allegany State Park.','https://www.airbnb.com/rooms/730462488087092047'],
+ ['chalet-lyon.jpg','Chalet Lyon','Family ski chalet overlooking Holimont. 3 bedrooms, 3.5 baths, sleeps 10.','https://716vacationrentals.com/chalet-lyon'],
+ ['poolside.jpg','Poolside Paradise on Plum Creek','Overlooks Holimont with a pool, hot tub and fire pit.','https://www.airbnb.com/rooms/1163647514358219667'],
+ ['pink-chalet.jpg','EVL Pink Chalet','Four-season chalet about 5 minutes from Holiday Valley.','https://www.airbnb.com/rooms/955942643434885987'],
+ ['old-world-charmer.jpg','Old World Charmer','Private-entrance village suite. 2 bedrooms, sleeps 4.','https://www.airbnb.com/rooms/1056130362232739025'],
+ ['hearthside.jpg','Hearthside Hideaway','Updated cabin in a quiet setting, 10 minutes from town.','https://www.airbnb.com/rooms/1628248641416764151'],
+ ['lake-life.jpg','Lake Life Living','Directly on Chautauqua Lake. 4 bedrooms, 2.5 baths, sleeps 12.','https://www.airbnb.com/h/lakelifelivingchq']
+];
+const FAQ=[
+ ['What does management cost?','Full service is 20% of bookings, and cleaning and maintenance costs are billed separately. A co-host plan is 15%. Your exact fee is set on the free discovery call, based on what you want us to handle.'],
+ ['Can I keep doing some of the work myself?','Yes. Owners can handle some or all of the labor, like keeping your own cleaner. We talk it through on the call and write it into your onboarding documents.'],
+ ['How accurate is the free snapshot?','It is a market range, not an appraisal of your home. It comes from public data on similar listings in your area. The Full Market Report replaces it with hand-checked comparable homes near your address.'],
+ ['What happens after the 15-minute call?','You get an offering letter that spells out fees, expectations and the management contract. Nothing starts until you sign.'],
+ ['Do you manage outside Ellicottville?','Yes. Our homes run from Buffalo to Ellicottville and onto Chautauqua Lake.'],
+ ['Who is Lynx Design?','Lynx Design is Taylor Scott\'s interior design and rental-systems studio in Jamestown. Lynx prepares the paid reports and design work, and partners with 716 on new owners.']
+];
+/* ===== end settings ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=n=>'$'+(Math.round(n/100)*100).toLocaleString('en-US');
+const bl=b=>b==5?'5+ bedroom':b+'-bedroom';
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2200)};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PREVIEW=/claude|anthropic/i.test(location.hostname)||location.protocol==='file:';
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+/* static lists */
+$('tIn').innerHTML=Object.entries(MK).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+$('gal').innerHTML=HOMES.map(h=>`<article class="home"><img src="img/${esc(h[0])}" alt="${esc(h[1])}" loading="lazy"><div><h3>${esc(h[1])}</h3><p>${esc(h[2])}</p><a href="${esc(h[3])}" target="_blank" rel="noopener">See the listing ›</a></div></article>`).join('');
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{const g=$('gal');g.scrollBy({left:(+b.dataset.g)*(g.firstElementChild.offsetWidth+14),behavior:'smooth'})}));
+$('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('gal').scrollBy({left:(e.key==='ArrowRight'?1:-1)*330,behavior:'smooth'})}});
+$('faqL').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+const priceTxt=t=>t.price===''?'Quoted for your home':t.price?'$'+t.price.toLocaleString('en-US'):'Free';
+$('dsgL').innerHTML=DESIGN.map(d=>`<div class="tier"><h3>${esc(d.name)}</h3><div class="pr" style="font-size:22px">${priceTxt(d)}</div><div class="eta">${esc(d.eta)}</div><p style="color:#d9d9d4;font-size:15px;margin:6px 0 10px">${esc(d.blurb)}</p><button class="btn ghost" type="button" data-tier="${d.id}">${esc(d.cta)}</button></div>`).join('');
+$('tiers').innerHTML=TIERS.map(t=>`<div class="tier${t.pick?' pick':''}">${t.pick?'<span class="badge">Most owners start here</span>':''}<h3>${esc(t.name)}</h3><div class="pr">${priceTxt(t)}</div><div class="eta">${esc(t.eta)}</div><ul>${t.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn${t.pick?'':' ghost'}" type="button" data-tier="${t.id}">${esc(t.cta)}</button></div>`).join('');
+
+/* ===== earnings ===== */
+let ST={addr:'',beds:3,t:'evl',w:'no',l:'no',rev:0};
+const guess=a=>{for(const[k,re] of KEYS)if(re.test(a))return k;return null};
+const rangeFor=(t,b,w)=>{const M=MK[t];let lo,hi;if(M.beds){[lo,hi]=M.beds[b]}else{lo=M.lo*SIZE[b][0];hi=M.hi*SIZE[b][1]}const L=LAKE[w];return[lo*L[0],hi*L[1]]};
+let LAST='';
+function render(){
+ const M=MK[ST.t],b=ST.beds,[lo,hi]=rangeFor(ST.t,b,ST.w);
+ $('rAddr').textContent=ST.addr||'Your home';
+ const one=Math.abs(hi-lo)<500;
+ const range=one?'about '+m(lo):m(lo)+' – '+m(hi);
+ const scaled=M.beds?'Bedroom figures come from AirROI (median) and BNBCalc (average).':'Sources here don\'t split by bedroom, so size is scaled from the market average. The Full Market Report fixes that with real comps.';
+ let gap='';const v=ST.l==='yes'?ST.rev:0;
+ if(ST.l==='yes'&&v>0){const max=Math.max(hi,v)*1.12,p=x=>Math.min(100,x/max*100);
+  const head=v<lo?'Likely earning less than it could':v<hi?'In the typical range, with room to grow':'Ahead of most similar homes';
+  const body=v<lo?`Similar homes book ${m(lo)} to ${m(hi)} a year. That's about ${m(lo-v)} to ${m(hi-v)} more than you booked.`:v<hi?`The stronger homes reach ${m(hi)} or more, about ${m(hi-v)} above you.`:`You booked more than the typical range. Our design and add-on work is where homes like yours usually grow next.`;
+  gap=`<div class="gap${v<lo?' low':''}"><b>${esc(head)}</b><p class="note" style="font-size:14.5px;margin-top:4px">${esc(body)}</p><div class="bar" role="img" aria-label="Your bookings against the typical range"><div class="rg" style="left:${p(lo)}%;width:${Math.max(2,p(hi)-p(lo))}%"></div><div class="me" style="left:calc(${p(v)}% - 2px)"></div></div><div class="leg"><span><i class="k" style="background:#fff"></i>You: ${m(v)}</span><span><i class="k" style="background:var(--lime)"></i>Typical: ${range}</span></div></div>`;
+  LAST=`${bl(b)} home, ${M.n}${ST.w!=='no'?', '+(ST.w==='yes'?'lakefront':'lake view/access'):''}: typical ${range}/yr; booked ${m(v)} last 12 months (${head}).`;
+ }else{LAST=`${bl(b)} home, ${M.n}${ST.w!=='no'?', '+(ST.w==='yes'?'lakefront':'lake view/access'):''}: typical ${range}/yr in bookings.`}
+ $('out').innerHTML=`<p class="kick">${esc(bl(b))} home · ${esc(M.n)}${ST.w!=='no'?' · '+(ST.w==='yes'?'lakefront':'lake view or access'):''}</p>
+ ${ST.l==='yes'?`<h3 style="margin-top:6px">Is it making ${one?'about '+m(lo):'about '+m((lo+hi)/2)} a year? It should be.</h3><p class="note" style="font-size:14.5px;margin-top:4px">You've got it listed. Here's what similar homes book in a well-run year:</p>`:`<h3 style="margin-top:6px">Have you considered listing it as a vacation rental, or leasing it?</h3><p class="note" style="font-size:14.5px;margin-top:4px">Here's what it could make in a well-run year as a short-term rental:</p>`}<span class="big">${range}</span>
+ <p class="note" style="font-size:14.5px">After 716's 20% full-service fee: ${one?'about '+m(lo*(1-FEE)):m(lo*(1-FEE))+' – '+m(hi*(1-FEE))}, before cleaning, maintenance, utilities and taxes.</p>
+ <div class="kp"><div><b>${esc(M.adrB?'$'+M.adrB[b]:M.adr)}</b><span>nightly rate${M.adrB?', '+esc(bl(b))+' homes':''}</span></div><div><b>${esc(M.occB?M.occB[b]+'%':M.occ)}</b><span>nights booked</span></div><div><b>${esc(M.ls)}</b><span>active listings</span></div></div>
+ ${gap}
+ <p class="note" style="margin-top:14px">${M.one?'Only one source publishes this market, so treat it as a rough guide. ':''}${esc(scaled)}${ST.w!=='no'?' Lakefront and lake-access homes usually sit at the top of the local range, so the range is raised; that adjustment is a rule of thumb from local comps.':''}</p>
+ <table style="margin-top:12px"><thead><tr><th>Source</th><th style="text-align:right">Figure</th></tr></thead><tbody>${M.src.map(s=>`<tr><td><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[0])}</a></td><td class="n">${esc(s[1])}</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn" type="button" data-tier="report">${ST.l==='yes'?'Get the Full Market Report':'Get the full report: short- vs. long-term'}</button><a class="btn ghost" href="${CAL}" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+ <div class="dsg"><p class="kick">Make it earn more</p><div class="row" style="margin-top:8px">${DESIGN.map(d=>`<button class="btn ghost" type="button" data-tier="${d.id}">${esc(d.name)}</button>`).join('')}</div></div>`;
+ store.set('716own',ST);
+}
+function show(scroll){$('result').hidden=false;$('saveBand').hidden=false;render();if(scroll)$('result').scrollIntoView({behavior:'smooth',block:'start'})}
+const syncIn=()=>{$('bIn').value=ST.beds;$('tIn').value=ST.t;$('wIn').value=ST.w;$('lIn').value=ST.l;$('revL').hidden=ST.l!=='yes';if(ST.rev)$('rIn').value=ST.rev};
+$('check').addEventListener('submit',e=>{e.preventDefault();closeSug();const a=$('aIn').value.trim().slice(0,160);
+ if(a.length<6){toast('Add your street address, town and state');$('aIn').focus();return}
+ ST.addr=a;ST.beds=+$('bIn').value;const g=guess(a);if(g)ST.t=g;else toast('Pick the closest market below');syncIn();show(true)});
+$('tIn').addEventListener('input',()=>{ST.t=$('tIn').value;render()});
+$('wIn').addEventListener('input',()=>{ST.w=$('wIn').value;render()});
+$('lIn').addEventListener('input',()=>{ST.l=$('lIn').value;$('revL').hidden=ST.l!=='yes';render()});
+$('rIn').addEventListener('input',()=>{const v=parseFloat($('rIn').value);ST.rev=v>0&&v<2e6?v:0;render()});
+$('bIn').addEventListener('input',()=>{ST.beds=+$('bIn').value;if(!$('result').hidden)render()});
+
+/* ===== address suggestions (OpenStreetMap Photon; quietly off where blocked) ===== */
+let sugT=0,sugAbort=null,sugIx=-1,SUG=[];
+/* Google Places (New) autocomplete, biased to Western New York. Returns null when there's no key or it fails, so OpenStreetMap takes over. */
+let gLib=null,gTok=null;
+async function googleSug(q){if(!GOOGLE_PLACES_KEY)return null;try{
+ if(!gLib){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GOOGLE_PLACES_KEY)+'&v=weekly&loading=async&callback=__g716';window.__g716=ok;s.onerror=no;document.head.appendChild(s)});gLib=await google.maps.importLibrary('places')}
+ if(!gTok)gTok=new gLib.AutocompleteSessionToken();
+ const {suggestions}=await gLib.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,sessionToken:gTok,includedRegionCodes:['us'],includedPrimaryTypes:['street_address','premise','subpremise','route'],locationBias:{center:{lat:42.3,lng:-79.0},radius:50000}});
+ return suggestions.map(x=>x.placePrediction&&x.placePrediction.text.toString()).filter(Boolean).map(t=>t.replace(/, USA$/,'').replace(/, New York\b/,', NY')).slice(0,6)}catch(e){return null}}
+const closeSug=()=>{$('aList').hidden=true;$('aIn').setAttribute('aria-expanded','false');sugIx=-1};
+$('aIn').addEventListener('input',()=>{clearTimeout(sugT);const q=$('aIn').value.trim();if(q.length<4){closeSug();return}
+ sugT=setTimeout(async()=>{try{if(sugAbort)sugAbort.abort();sugAbort=new AbortController();
+  const g=await googleSug(q);if(g){SUG=g}else{
+  const r=await fetch('https://photon.komoot.io/api/?limit=6&lang=en&lat=42.3&lon=-79.0&q='+encodeURIComponent(q),{signal:sugAbort.signal});const d=await r.json();
+  SUG=(d.features||[]).map(f=>f.properties||{}).filter(p=>p.countrycode==='US'&&(p.street||p.name)).map(p=>[[p.housenumber,p.street||p.name].filter(Boolean).join(' '),p.city||p.town||p.village||p.county,p.state==='New York'?'NY':p.state,p.postcode].filter(Boolean).join(', ')).filter((v,i,a)=>a.indexOf(v)===i)}
+  if(!SUG.length){closeSug();return}
+  $('aList').innerHTML=SUG.map((s,i)=>`<li role="option" id="sg${i}" aria-selected="false">${esc(s)}</li>`).join('');$('aList').hidden=false;$('aIn').setAttribute('aria-expanded','true')}catch(e){}},280)});
+$('aList').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(!li)return;e.preventDefault();$('aIn').value=SUG[+li.id.slice(2)];closeSug()});
+$('aIn').addEventListener('keydown',e=>{if($('aList').hidden)return;const n=SUG.length;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sugIx=(sugIx+(e.key==='ArrowDown'?1:-1)+n)%n;[...$('aList').children].forEach((li,i)=>li.setAttribute('aria-selected',i===sugIx));}
+ else if(e.key==='Enter'&&sugIx>=0){e.preventDefault();$('aIn').value=SUG[sugIx];closeSug()}else if(e.key==='Escape')closeSug()});
+$('aIn').addEventListener('blur',()=>setTimeout(closeSug,150));
+
+/* ===== prefill from the email link: ?address=...&beds=5&name=Jane&src=evl-dec ===== */
+let SRC='direct';
+try{const q=new URLSearchParams(location.search);const a=(q.get('address')||'').slice(0,160),b=parseInt(q.get('beds'),10),nm=(q.get('name')||'').replace(/[^\p{L}\p{M} '.-]/gu,'').slice(0,40);
+ SRC=(q.get('src')||q.get('utm_campaign')||'direct').replace(/[^\w-]/g,'').slice(0,40)||'direct';
+ if(nm)$('hello').textContent=`${nm}, this one's for your home`;
+ if(b>=1)ST.beds=Math.min(5,b);const ls=q.get('listed');if(ls==='yes'||ls==='no')ST.l=ls;
+ if(a){$('aIn').value=a;ST.addr=a;const g=guess(a);if(g)ST.t=g;syncIn();show(false)}
+ else{const s=store.get('716own');if(s&&MK[s.t]){ST=Object.assign(ST,s);syncIn()}}
+}catch(e){}
+
+/* ===== sending forms (Netlify Forms on the live site) ===== */
+const enc=f=>new URLSearchParams(new FormData(f)).toString();
+async function post(f,multipart){
+ if(PREVIEW)return 'preview';
+ const r=await fetch('/',multipart?{method:'POST',body:new FormData(f)}:{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(f)});
+ if(!r.ok)throw new Error('send');return 'ok';
+}
+const need=f=>{for(const el of f.querySelectorAll('[required]')){const bad=el.type==='checkbox'?!el.checked:!el.value.trim()||!el.checkValidity();if(bad){el.focus();return el}}return null};
+const label=el=>el.type==='checkbox'?'Tick the box to say we can contact you.':el.type==='email'?'Add a valid email.':'Fill in '+(el.closest('label')?.firstChild?.textContent||'this field').trim().toLowerCase()+'.';
+$('leadF').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('leadMsg');const bad=need(f);if(bad){msg.className='msg err';msg.textContent=label(bad);return}
+ if(f['bot-field'].value)return;
+ Object.assign(f,{});f.address.value=ST.addr;f.bedrooms.value=ST.beds;f.market.value=MK[ST.t].n;f.water.value=ST.w;f.listed.value=ST.l;f.booked_12mo.value=ST.rev||'';f.estimate.value=LAST;f.source.value=SRC;
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+ try{const r=await post(f);msg.className='msg ok';msg.textContent=r==='preview'?'Preview only: on the live site this sends your snapshot to 716. Nothing was sent.':'Sent. Check your inbox, and we\'ll be in touch within one business day.';if(r!=='preview')f.reset()}
+ catch(err){msg.className='msg err';msg.textContent='That didn\'t send. Email taylor@716vacationrentals.com and we\'ll reply the same day.'}
+ btn.disabled=false});
+
+/* snapshot file */
+const snapHTML=()=>{const d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});const body=$('out').innerHTML.replace(/<div class="row">[\s\S]*?<\/div>/g,'');
+ return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earnings snapshot · 716 Vacation Rentals</title><style>body{margin:0;background:#0B0B0B;color:#F4F4F1;font:16px/1.55 system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:28px 20px 48px}h1,h3{font-family:Montserrat,system-ui,sans-serif}.big{font:800 40px system-ui;color:#8BD728;display:block;margin:6px 0}.kp{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.kp div{background:#1c1c1c;border-radius:12px;padding:10px 14px}.kp b{display:block;font-size:20px}.kp span,.note,.kick{color:#A9AAA4;font-size:13.5px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 0;border-bottom:1px solid #2C2C2A}td.n{text-align:right}a{color:#8BD728}.gap{padding:12px;border:1px solid #2C2C2A;border-radius:12px;margin-top:12px}.bar{position:relative;height:14px;background:#262624;border-radius:9px;margin:18px 0 8px}.bar .rg{position:absolute;top:0;bottom:0;background:#8BD728;border-radius:9px}.bar .me{position:absolute;top:-7px;width:5px;height:28px;background:#fff}.k{display:inline-block;width:10px;height:10px;margin-right:6px}.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#A9AAA4}@media print{body{background:#fff;color:#111}.big{color:#3d6b00}}</style></head><body><main><p class="kick">716 Vacation Rentals × Lynx Design · Earnings snapshot · ${esc(d)}</p><h1>${esc(ST.addr||'Your home')}</h1>${body}<p class="note" style="margin-top:20px">Estimates from public market data, not a promise of income. Book a free 15-minute call: ${CAL} · taylor@716vacationrentals.com · 716-939-1900. 716 Vacation Rentals is a service of Seven One Six Realty (716 Realty), Licensed Real Estate Broker, 1382 Hertel Ave, Buffalo, NY 14216. Equal Housing Opportunity.</p></main></body></html>`};
+let DL=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+$('dl').addEventListener('click',async e=>{const b=e.currentTarget,old=b.textContent,blob=new Blob([snapHTML()],{type:'text/html'}),fn='716 earnings snapshot.html';
+ try{if(DL)await DL.save({filename:fn,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}b.textContent='Saved'}catch(err){b.textContent=err&&err.code==='declined'?old:'Couldn\'t save here'}setTimeout(()=>b.textContent=old,2500)});
+
+/* ===== tiers and report requests ===== */
+let TIER=null,PH=[];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;const t=TIERS.find(x=>x.id===b.dataset.tier)||DESIGN.find(x=>x.id===b.dataset.tier);if(!t)return;
+ if(t.id==='free'){$('aIn').focus();$('top').scrollIntoView({behavior:'smooth'});if($('aIn').value.trim())$('check').requestSubmit();return}
+ TIER=t;const f=$('reqF');$('request').hidden=false;$('reqT').textContent=`${t.name} · ${priceTxt(t)}`;
+ const ph=t.id==='design'||t.photos;$('reqS').textContent=t.id==='consult'?'Tell us about the home and what you want to change. Taylor replies by email with times and a quote.':ph?'Tell us about the home and add photos of each room. We confirm your order by email, then send a secure payment link. Delivered in '+t.eta+'.':'Tell us about the home. We confirm your order by email, then send a secure payment link. Delivered in '+t.eta+'.';
+ $('phBox').hidden=!ph;$('reqB').textContent=t.pay?'Continue to payment':'Send my request';
+ if(!f.address.value)f.address.value=ST.addr;if(!f.bedrooms.value)f.bedrooms.value=ST.beds==5?'5+':ST.beds;
+ $('request').scrollIntoView({behavior:'smooth',block:'start'})});
+$('reqX').addEventListener('click',()=>{$('request').hidden=true;$('reports').scrollIntoView({behavior:'smooth'})});
+/* photos: shrink each to 1600px JPEG so ten fit under Netlify's 8 MB form limit */
+const shrink=file=>new Promise((res,rej)=>{if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>25e6){rej(new Error('type'));return}
+ const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(b=>b?res(new File([b],(file.name.replace(/\.[^.]+$/,'')||'room').replace(/[^\w-]/g,'_').slice(0,40)+'.jpg',{type:'image/jpeg'})):rej(new Error('enc')),'image/jpeg',.78)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('read'))};im.src=u});
+const drawThumbs=()=>{$('thumbs').innerHTML=PH.map((p,i)=>`<figure><img src="${p.url}" alt="Room photo ${i+1}"><button type="button" data-rm="${i}" aria-label="Remove photo ${i+1}">×</button></figure>`).join('')};
+async function addFiles(list){let skipped=0;for(const f of list){if(PH.length>=10){skipped++;continue}try{const s=await shrink(f);PH.push({file:s,url:URL.createObjectURL(s)})}catch(e){skipped++}}drawThumbs();if(skipped)toast(`${skipped} photo${skipped>1?'s':''} skipped: JPEG, PNG or WebP only, 10 at most`)}
+$('drop').addEventListener('click',()=>$('pick').click());$('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pick').click()}});
+$('pick').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
+['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('on')}));['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,()=>$('drop').classList.remove('on')));
+$('drop').addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm;URL.revokeObjectURL(PH[i].url);PH.splice(i,1);drawThumbs()});
+$('reqF').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('reqMsg');const bad=need(f);if(bad){msg.className='msg err';msg.textContent=label(bad);return}
+ if(f.listing.value&&!/^https:\/\//i.test(f.listing.value)){msg.className='msg err';msg.textContent='The listing link should start with https://';f.listing.focus();return}
+ const needPh=TIER.id==='design'||TIER.photos;if(needPh&&PH.length<(TIER.id==='staging'?1:3)){msg.className='msg err';msg.textContent=TIER.id==='staging'?'Add at least 1 room photo.':'Add at least 3 room photos.';$('drop').focus();return}
+ if(f['bot-field'].value)return;
+ f.tier.value=`${TIER.name} (${priceTxt(TIER)})`;f.estimate.value=LAST;f.source.value=SRC;
+ for(let i=1;i<=10;i++){const inp=f['photo'+i],dt=new DataTransfer();if(needPh&&PH[i-1])dt.items.add(PH[i-1].file);inp.files=dt.files}
+ $('reqB').disabled=true;msg.className='msg';msg.textContent='Sending…';
+ try{const r=await post(f,true);
+  if(r==='preview'){msg.className='msg ok';msg.textContent='Preview only: on the live site this sends your request'+(needPh?' and photos':'')+' to 716 and Lynx. Nothing was sent.'}
+  else{msg.className='msg ok';msg.textContent='Request received. Taylor will confirm by email within one business day.';if(TIER.pay){location.href=TIER.pay;return}f.reset();PH.forEach(p=>URL.revokeObjectURL(p.url));PH=[];drawThumbs()}}
+ catch(err){msg.className='msg err';msg.textContent='That didn\'t send. Email taylor@716vacationrentals.com and we\'ll reply the same day.'}
+ $('reqB').disabled=false});
+}
+</script>
+</body>
+</html>
