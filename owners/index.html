@@ -129,18 +129,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 <section class="band" id="saveBand" hidden style="padding-top:0">
  <div class="save"><div class="card">
   <div><h2 style="font-size:clamp(24px,3vw,32px)">Want this in your inbox, and a real person to walk you through it?</h2><p class="lead" style="font-size:16px">Send it to yourself and we'll follow up once, by email, to offer a free 15-minute call with Greg or Taylor. No pressure, no list selling.</p><div class="row"><button class="btn ghost" type="button" id="dl">Download my snapshot</button><a class="btn ghost" id="cal1" href="https://calendly.com/greg716realty/15-minute-vrcall">Book a 15-minute call</a></div><p class="note" style="margin-top:8px">Booking opens Calendly in a new tab.</p></div>
-  <form id="leadF" name="owner-snapshot" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-   <input type="hidden" name="form-name" value="owner-snapshot"><p hidden><label>Leave blank<input name="bot-field"></label></p>
-   <input type="hidden" name="address"><input type="hidden" name="bedrooms"><input type="hidden" name="market"><input type="hidden" name="water"><input type="hidden" name="listed"><input type="hidden" name="booked_12mo"><input type="hidden" name="estimate"><input type="hidden" name="source">
-   <div class="fm">
-    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
-    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-    <label class="w">Mobile <small>optional</small><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-    <label class="w chk"><input type="checkbox" name="consent" value="yes" required><span>Email me my snapshot and one follow-up from 716 Vacation Rentals. I can opt out any time.</span></label>
-   </div>
-   <div class="row"><button class="btn" type="submit">Send me my snapshot</button></div>
-   <p class="msg" id="leadMsg" role="status"></p>
-  </form>
+  <div><p class="lead" style="font-size:15px;margin:0 0 12px">Your address and estimate come along automatically. Name and email are all we need.</p><div class="row"><button class="btn" type="button" id="snapB">Send me my snapshot</button></div><p class="note" style="margin-top:10px">The form opens here, run by Tally. Your details go only to 716 Vacation Rentals and Lynx Design.</p></div>
  </div></div>
 </section>
 
@@ -238,42 +227,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
  </div>
 </section>
 
-<style>
-.req .card{max-width:860px;margin:0 auto}
-.drop{border:2px dashed #3a3a35;border-radius:16px;padding:18px;text-align:center;color:var(--mute);cursor:pointer}.drop.on{border-color:var(--lime);color:var(--ink)}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
-.thumbs figure{margin:0;position:relative}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
-.thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;cursor:pointer;font-size:15px}
-</style>
-<section class="band req" id="request" hidden>
- <div class="card">
-  <h2 id="reqT" style="font-size:clamp(24px,3vw,32px)">Request your report</h2>
-  <p class="lead" id="reqS" style="font-size:16px"></p>
-  <form id="reqF" name="report-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
-   <input type="hidden" name="form-name" value="report-request"><p hidden><label>Leave blank<input name="bot-field"></label></p>
-   <input type="hidden" name="tier"><input type="hidden" name="estimate"><input type="hidden" name="source">
-   <div class="fm" style="margin-top:16px">
-    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
-    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-    <label>Mobile <small>optional</small><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-    <label>Bedrooms<input name="bedrooms" inputmode="numeric" maxlength="3"></label>
-    <label class="w">Property address<input name="address" maxlength="160" required></label>
-    <label class="w">Listing link <small>if it's already on Airbnb or Vrbo</small><input name="listing" type="url" maxlength="300" placeholder="https://"></label>
-    <label class="w">Anything we should know<textarea name="notes" rows="3" maxlength="1500" placeholder="Timeline, what you'd change, what's frustrating you"></textarea></label>
-   </div>
-   <div id="phBox" hidden style="margin-top:14px">
-    <p style="font-weight:600;font-size:13.5px">Photos of each room <small style="font-weight:400;color:var(--mute)">3 to 10 photos. Listing photos or phone shots both work.</small></p>
-    <div class="drop" id="drop" tabindex="0" role="button">Tap to add photos, or drop them here</div>
-    <input type="file" id="pick" accept="image/jpeg,image/png,image/webp" multiple hidden>
-    <div class="thumbs" id="thumbs"></div>
-    <div hidden><input type="file" name="photo1"><input type="file" name="photo2"><input type="file" name="photo3"><input type="file" name="photo4"><input type="file" name="photo5"><input type="file" name="photo6"><input type="file" name="photo7"><input type="file" name="photo8"><input type="file" name="photo9"><input type="file" name="photo10"></div>
-   </div>
-   <label class="chk" style="margin-top:14px"><input type="checkbox" name="consent" value="yes" required><span>Contact me about this report by email or phone. Payment is only taken after we confirm your report.</span></label>
-   <div class="row"><button class="btn" type="submit" id="reqB">Send my request</button><button class="btn ghost" type="button" id="reqX">Cancel</button></div>
-   <p class="msg" id="reqMsg" role="status"></p>
-  </form>
- </div>
-</section>
 
 <style>
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
@@ -345,7 +298,7 @@ footer .lk{display:flex;flex-wrap:wrap;gap:6px 18px}
    <a href="https://www.facebook.com/profile.php?id=100086617135805">Facebook</a>
   </div>
   <p id="srcNote">Earnings figures are estimates from public short-term rental market data (AirROI, BNBCalc, Rabbu, AirDNA, Awning), each measured a little differently over 12-month windows ending between April and October 2026. They are not a promise of income. Not financial, tax or legal advice. Website and earnings tool by Lynx Design.</p>
-  <p>Privacy: what you type into the earnings check stays in your browser. Address suggestions are looked up through Google Maps, or OpenStreetMap's Photon service. If you send us your details, they go only to 716 Vacation Rentals and Lynx Design and are never sold.</p>
+  <p>Privacy: what you type into the earnings check stays in your browser. Address suggestions are looked up through Google Maps, or OpenStreetMap's Photon service. Forms are run by Tally. If you send us your details, they go only to 716 Vacation Rentals and Lynx Design and are never sold.</p>
   <p>© 2026 Seven One Six Realty (716 Realty) and Lynx Design. All rights reserved.</p>
  </div>
 </footer>
@@ -407,7 +360,6 @@ const m=n=>'$'+(Math.round(n/100)*100).toLocaleString('en-US');
 const bl=b=>b==5?'5+ bedroom':b+'-bedroom';
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2200)};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const PREVIEW=/claude|anthropic/i.test(location.hostname)||location.protocol==='file:';
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 
 /* static lists */
@@ -493,22 +445,14 @@ try{const q=new URLSearchParams(location.search);const a=(q.get('address')||'').
  else{const s=store.get('716own');if(s&&MK[s.t]){ST=Object.assign(ST,s);syncIn()}}
 }catch(e){}
 
-/* ===== sending forms (Netlify Forms on the live site) ===== */
-const enc=f=>new URLSearchParams(new FormData(f)).toString();
-async function post(f,multipart){
- if(PREVIEW)return 'preview';
- const r=await fetch('/',multipart?{method:'POST',body:new FormData(f)}:{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(f)});
- if(!r.ok)throw new Error('send');return 'ok';
-}
-const need=f=>{for(const el of f.querySelectorAll('[required]')){const bad=el.type==='checkbox'?!el.checked:!el.value.trim()||!el.checkValidity();if(bad){el.focus();return el}}return null};
-const label=el=>el.type==='checkbox'?'Tick the box to say we can contact you.':el.type==='email'?'Add a valid email.':'Fill in '+(el.closest('label')?.firstChild?.textContent||'this field').trim().toLowerCase()+'.';
-$('leadF').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('leadMsg');const bad=need(f);if(bad){msg.className='msg err';msg.textContent=label(bad);return}
- if(f['bot-field'].value)return;
- Object.assign(f,{});f.address.value=ST.addr;f.bedrooms.value=ST.beds;f.market.value=MK[ST.t].n;f.water.value=ST.w;f.listed.value=ST.l;f.booked_12mo.value=ST.rev||'';f.estimate.value=LAST;f.source.value=SRC;
- const btn=f.querySelector('button[type=submit]');btn.disabled=true;
- try{const r=await post(f);msg.className='msg ok';msg.textContent=r==='preview'?'Preview only: on the live site this sends your snapshot to 716. Nothing was sent.':'Sent. Check your inbox, and we\'ll be in touch within one business day.';if(r!=='preview')f.reset()}
- catch(err){msg.className='msg err';msg.textContent='That didn\'t send. Email taylor@716vacationrentals.com and we\'ll reply the same day.'}
- btn.disabled=false});
+/* ===== forms: Tally (popup on the page; opens tally.so in a new tab if the popup script is blocked) ===== */
+const TALLY={snapshot:'jeBBk9',request:'2j44Db'};
+const TIER_TXT={report:'Full Market Report ($149)',design:'Design Reimagination ($397)',staging:'Virtual staging (quoted for your home)',consult:'Interior design consultation (quoted for your home)'};
+(()=>{const sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.async=true;document.head.appendChild(sc)})();
+function openTally(id,fields){const f={};for(const[k,v] of Object.entries(fields))if(v!==''&&v!=null)f[k]=String(v).slice(0,300);
+ try{if(window.Tally&&Tally.openPopup){Tally.openPopup(id,{layout:'modal',width:640,overlay:true,hiddenFields:f});return}}catch(e){}
+ const a=document.createElement('a');a.href='https://tally.so/r/'+id+'?'+new URLSearchParams(f);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+$('snapB').addEventListener('click',()=>openTally(TALLY.snapshot,{address:ST.addr,bedrooms:ST.beds==5?'5+':ST.beds,market:MK[ST.t].n,water:ST.w,listed:ST.l,booked_12mo:ST.rev||'',estimate:LAST,source:SRC}));
 
 /* snapshot file */
 const snapHTML=()=>{const d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});const body=$('out').innerHTML.replace(/<div class="row">[\s\S]*?<\/div>/g,'');
@@ -517,39 +461,11 @@ let DL=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>{DL=d
 $('dl').addEventListener('click',async e=>{const b=e.currentTarget,old=b.textContent,blob=new Blob([snapHTML()],{type:'text/html'}),fn='716 earnings snapshot.html';
  try{if(DL)await DL.save({filename:fn,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}b.textContent='Saved'}catch(err){b.textContent=err&&err.code==='declined'?old:'Couldn\'t save here'}setTimeout(()=>b.textContent=old,2500)});
 
-/* ===== tiers and report requests ===== */
-let TIER=null,PH=[];
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;const t=TIERS.find(x=>x.id===b.dataset.tier)||DESIGN.find(x=>x.id===b.dataset.tier);if(!t)return;
- if(t.id==='free'){$('aIn').focus();$('top').scrollIntoView({behavior:'smooth'});if($('aIn').value.trim())$('check').requestSubmit();return}
- TIER=t;const f=$('reqF');$('request').hidden=false;$('reqT').textContent=`${t.name} · ${priceTxt(t)}`;
- const ph=t.id==='design'||t.photos;$('reqS').textContent=t.id==='consult'?'Tell us about the home and what you want to change. Taylor replies by email with times and a quote.':ph?'Tell us about the home and add photos of each room. We confirm your order by email, then send a secure payment link. Delivered in '+t.eta+'.':'Tell us about the home. We confirm your order by email, then send a secure payment link. Delivered in '+t.eta+'.';
- $('phBox').hidden=!ph;$('reqB').textContent=t.pay?'Continue to payment':'Send my request';
- if(!f.address.value)f.address.value=ST.addr;if(!f.bedrooms.value)f.bedrooms.value=ST.beds==5?'5+':ST.beds;
- $('request').scrollIntoView({behavior:'smooth',block:'start'})});
-$('reqX').addEventListener('click',()=>{$('request').hidden=true;$('reports').scrollIntoView({behavior:'smooth'})});
-/* photos: shrink each to 1600px JPEG so ten fit under Netlify's 8 MB form limit */
-const shrink=file=>new Promise((res,rej)=>{if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>25e6){rej(new Error('type'));return}
- const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-  c.toBlob(b=>b?res(new File([b],(file.name.replace(/\.[^.]+$/,'')||'room').replace(/[^\w-]/g,'_').slice(0,40)+'.jpg',{type:'image/jpeg'})):rej(new Error('enc')),'image/jpeg',.78)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('read'))};im.src=u});
-const drawThumbs=()=>{$('thumbs').innerHTML=PH.map((p,i)=>`<figure><img src="${p.url}" alt="Room photo ${i+1}"><button type="button" data-rm="${i}" aria-label="Remove photo ${i+1}">×</button></figure>`).join('')};
-async function addFiles(list){let skipped=0;for(const f of list){if(PH.length>=10){skipped++;continue}try{const s=await shrink(f);PH.push({file:s,url:URL.createObjectURL(s)})}catch(e){skipped++}}drawThumbs();if(skipped)toast(`${skipped} photo${skipped>1?'s':''} skipped: JPEG, PNG or WebP only, 10 at most`)}
-$('drop').addEventListener('click',()=>$('pick').click());$('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pick').click()}});
-$('pick').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
-['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('on')}));['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,()=>$('drop').classList.remove('on')));
-$('drop').addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
-$('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm;URL.revokeObjectURL(PH[i].url);PH.splice(i,1);drawThumbs()});
-$('reqF').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('reqMsg');const bad=need(f);if(bad){msg.className='msg err';msg.textContent=label(bad);return}
- if(f.listing.value&&!/^https:\/\//i.test(f.listing.value)){msg.className='msg err';msg.textContent='The listing link should start with https://';f.listing.focus();return}
- const needPh=TIER.id==='design'||TIER.photos;if(needPh&&PH.length<(TIER.id==='staging'?1:3)){msg.className='msg err';msg.textContent=TIER.id==='staging'?'Add at least 1 room photo.':'Add at least 3 room photos.';$('drop').focus();return}
- if(f['bot-field'].value)return;
- f.tier.value=`${TIER.name} (${priceTxt(TIER)})`;f.estimate.value=LAST;f.source.value=SRC;
- for(let i=1;i<=10;i++){const inp=f['photo'+i],dt=new DataTransfer();if(needPh&&PH[i-1])dt.items.add(PH[i-1].file);inp.files=dt.files}
- $('reqB').disabled=true;msg.className='msg';msg.textContent='Sending…';
- try{const r=await post(f,true);
-  if(r==='preview'){msg.className='msg ok';msg.textContent='Preview only: on the live site this sends your request'+(needPh?' and photos':'')+' to 716 and Lynx. Nothing was sent.'}
-  else{msg.className='msg ok';msg.textContent='Request received. Taylor will confirm by email within one business day.';if(TIER.pay){location.href=TIER.pay;return}f.reset();PH.forEach(p=>URL.revokeObjectURL(p.url));PH=[];drawThumbs()}}
- catch(err){msg.className='msg err';msg.textContent='That didn\'t send. Email taylor@716vacationrentals.com and we\'ll reply the same day.'}
- $('reqB').disabled=false});
+/* ===== tiers and design services: open the request form with the choice, address and estimate filled in ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;const id=b.dataset.tier;
+ if(id==='free'){$('aIn').focus();$('top').scrollIntoView({behavior:'smooth'});if($('aIn').value.trim())$('check').requestSubmit();return}
+ if(!TIER_TXT[id])return;
+ openTally(TALLY.request,{tier:TIER_TXT[id],site_address:ST.addr,site_bedrooms:ST.addr?(ST.beds==5?'5+':ST.beds):'',estimate:ST.addr?LAST:'',source:SRC})});
 }
 </script>
 </body>
