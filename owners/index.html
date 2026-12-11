@@ -217,7 +217,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 </style>
 <section class="band" id="reports" style="background:#101010;border-block:1px solid var(--line)">
  <div class="wrap">
-  <h2>Three ways to see your home's numbers</h2>
+  <h2>Three ways to see what your home can earn</h2>
   <p class="lead">Start free. Go deeper only if you want to. Each level includes the one before it.</p>
   <div class="tiers" id="tiers"></div>
   <p class="note" style="margin-top:14px">Paid reports are prepared by Taylor Scott of Lynx Design, using hand-checked comparable listings. Estimates, not guarantees.</p>
@@ -275,7 +275,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
  <div class="wrap">
   <h2>Owner questions</h2>
   <div class="faq" id="faqL"></div>
-  <div class="row" style="margin-top:26px"><a class="btn" href="#check">Check my home</a><a class="btn ghost" href="https://calendly.com/greg716realty/15-minute-vrcall">Book a 15-minute call</a></div>
+  <div class="row" style="margin-top:26px"><a class="btn" href="#check">Check my home</a><a class="btn ghost" id="cal2" href="https://calendly.com/greg716realty/15-minute-vrcall">Book a 15-minute call</a></div>
  </div>
 </section>
 
@@ -307,7 +307,10 @@ footer .lk{display:flex;flex-wrap:wrap;gap:6px 18px}
 <script>
 {
 /* ===== Settings Taylor and Greg can edit ===== */
-const CAL='https://calendly.com/greg716realty/15-minute-vrcall';
+/* Calendly: paste Taylor's new 716 owner-call link into CAL716_OWNER and her Lynx design-consult link into CAL716_LYNX. Empty = fall back. */
+const CAL716_OWNER='',CAL716_LYNX='';
+const CAL=CAL716_OWNER||'https://calendly.com/greg716realty/15-minute-vrcall',CAL_LYNX=CAL716_LYNX||CAL;
+document.querySelectorAll('#cal1,#cal2').forEach(a=>{a.href=CAL});
 /* Google address suggestions: paste a Google Maps Platform browser key with the Places API (New) turned on,
    restricted to this site's address. Left empty, suggestions come from OpenStreetMap instead. */
 const GOOGLE_PLACES_KEY='';
@@ -317,9 +320,9 @@ const DESIGN=[
  {id:'consult',name:'Interior design consultation',price:'',eta:'Scheduled within a week',blurb:'A one-on-one session with Taylor of Lynx Design, in person or by video: what to change, what to keep and where your budget earns the most.',photos:false,cta:'Request a consultation'}
 ];
 const TIERS=[
- {id:'free',name:'Earnings Snapshot',price:0,eta:'Instant',items:['Typical yearly bookings for homes like yours','Nightly rate and occupancy for your market','How your current bookings compare, if you rent now','The sources behind every number'],cta:'Get my free snapshot'},
- {id:'report',name:'Full Market Report',price:149,eta:'3 business days',pick:true,pay:'',items:['Everything in the snapshot','5 to 10 hand-checked comparable rentals near you, with rates, occupancy and yearly bookings','A month-by-month projected year and a rate calendar for ski weekends, holidays and events','Your costs and what you keep, self-managed vs. with 716','Short-term vs. long-term rent, side by side','Local permit and stay rules for your address','A free call to walk through it'],cta:'Order the report'},
- {id:'design',name:'Design Reimagination',price:397,eta:'5 business days',pay:'',items:['Everything in the Full Market Report','Upload photos of each room','Taylor reimagines your rooms: concept, palette and layout changes that raise the rate','Virtual staging of your two key rooms','Restaging options at three budgets','Which photo leads your listing, and in what order','Optional: a full room-by-room design plan with a shopping list, quoted separately'],cta:'Upload photos and order'}
+ {id:'free',name:'Free Revenue Analysis',price:0,eta:'Instant estimate here, written analysis by email',items:['Whether your home is live on Airbnb or Vrbo, and how that listing is performing','A suggested nightly rate built from your home: bedrooms, baths, sleeps, location and amenities','Projected yearly revenue as a short-term rental, with mid- and long-term rent for comparison','Comparable rentals near you','The sources behind every number'],cta:'Get my free analysis'},
+ {id:'report',name:'Revenue Maximizer Report',price:149,eta:'3 business days',pick:true,pay:'',items:['Everything in the free analysis','A photo-by-photo review of your current listing, plus a shot list for new photos','Title, description and amenity rewrites that help you rank higher in Airbnb and Vrbo search','Airbnb and Vrbo features you aren\'t using yet, and how to turn them on','Upsells guests pay for: early check-in, firewood, gear, local experiences','A pricing calendar for ski weekends, holidays and events','A marketing plan beyond the booking sites','Your costs and what you keep, self-managed vs. with 716','A free call to walk through it'],cta:'Order the report'},
+ {id:'design',name:'Redesign & Restyle',price:397,eta:'Renderings ready for your walkthrough',pay:'',items:['Everything in the Revenue Maximizer Report','Send your listing link or quick phone photos. No need to clean up first','Taylor brings renderings of her designs to your walkthrough','A walkthrough and a redesign proposal at three budgets','Restaging, virtual staging or new listing photos','Lynx Designs\' dedicated crew, from painters to architects to plumbers, with Taylor as your project manager','Not renting it? We redesign homes people just want to love living in'],cta:'Send photos and book'}
 ];
 /* Market data: yearly bookings (lo, hi) for a typical entire home. Ellicottville has bedroom data; others scale by size. */
 const MK={
@@ -348,7 +351,7 @@ const HOMES=[
 const FAQ=[
  ['What does management cost?','Full service is 20% of bookings, and cleaning and maintenance costs are billed separately. A co-host plan is 15%. Your exact fee is set on the free discovery call, based on what you want us to handle.'],
  ['Can I keep doing some of the work myself?','Yes. Owners can handle some or all of the labor, like keeping your own cleaner. We talk it through on the call and write it into your onboarding documents.'],
- ['How accurate is the free snapshot?','It is a market range, not an appraisal of your home. It comes from public data on similar listings in your area. The Full Market Report replaces it with hand-checked comparable homes near your address.'],
+ ['How accurate is the free snapshot?','It is a market range, not an appraisal of your home. It comes from public data on similar listings in your area. Your free revenue analysis replaces it with comparable homes near your address and your home\'s own details.'],
  ['What happens after the 15-minute call?','You get an offering letter that spells out fees, expectations and the management contract. Nothing starts until you sign.'],
  ['Do you manage outside Ellicottville?','Yes. Our homes run from Buffalo to Ellicottville and onto Chautauqua Lake.'],
  ['Who is Lynx Design?','Lynx Design is Taylor Scott\'s interior design and rental-systems studio in Jamestown. Lynx prepares the paid reports and design work, and partners with 716 on new owners.']
@@ -369,7 +372,7 @@ document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>
 $('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('gal').scrollBy({left:(e.key==='ArrowRight'?1:-1)*330,behavior:'smooth'})}});
 $('faqL').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 const priceTxt=t=>t.price===''?'Quoted for your home':t.price?'$'+t.price.toLocaleString('en-US'):'Free';
-$('dsgL').innerHTML=DESIGN.map(d=>`<div class="tier"><h3>${esc(d.name)}</h3><div class="pr" style="font-size:22px">${priceTxt(d)}</div><div class="eta">${esc(d.eta)}</div><p style="color:#d9d9d4;font-size:15px;margin:6px 0 10px">${esc(d.blurb)}</p><button class="btn ghost" type="button" data-tier="${d.id}">${esc(d.cta)}</button></div>`).join('');
+$('dsgL').innerHTML=DESIGN.map(d=>`<div class="tier"><h3>${esc(d.name)}</h3><div class="pr" style="font-size:22px">${priceTxt(d)}</div><div class="eta">${esc(d.eta)}</div><p style="color:#d9d9d4;font-size:15px;margin:6px 0 10px">${esc(d.blurb)}</p><button class="btn ghost" type="button" data-tier="${d.id}">${esc(d.cta)}</button>${d.id==='consult'&&CAL716_LYNX?`<a class="note" style="display:block;margin-top:8px" href="${CAL_LYNX}" target="_blank" rel="noopener">Or pick a time on Taylor's calendar</a>`:''}</div>`).join('');
 $('tiers').innerHTML=TIERS.map(t=>`<div class="tier${t.pick?' pick':''}">${t.pick?'<span class="badge">Most owners start here</span>':''}<h3>${esc(t.name)}</h3><div class="pr">${priceTxt(t)}</div><div class="eta">${esc(t.eta)}</div><ul>${t.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn${t.pick?'':' ghost'}" type="button" data-tier="${t.id}">${esc(t.cta)}</button></div>`).join('');
 
 /* ===== earnings ===== */
@@ -377,12 +380,28 @@ let ST={addr:'',beds:3,t:'evl',w:'no',l:'no',rev:0};
 const guess=a=>{for(const[k,re] of KEYS)if(re.test(a))return k;return null};
 const rangeFor=(t,b,w)=>{const M=MK[t];let lo,hi;if(M.beds){[lo,hi]=M.beds[b]}else{lo=M.lo*SIZE[b][0];hi=M.hi*SIZE[b][1]}const L=LAKE[w];return[lo*L[0],hi*L[1]]};
 let LAST='';
+/* ===== public records: NYS tax parcels (38 counties incl. Erie and Chautauqua; Cattaraugus isn't published). Quietly skipped when nothing is found. ===== */
+const REC_URL='https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcels_Public/MapServer/1/query';
+const PCLASS=c=>{c=String(c||'');if(c==='210')return'House';if(c==='260')return'Cabin or chalet';if(/^(220|230|280|411)/.test(c))return'Apartment or multi-unit';return c?'Other':''};
+let recFor='';
+async function lookupRecords(addr){if(!addr||recFor===addr)return;recFor=addr;ST.rec=null;
+ try{const ac=new AbortController();setTimeout(()=>ac.abort(),9000);
+  const g=await(await fetch('https://photon.komoot.io/api/?limit=1&lang=en&lat=42.3&lon=-79.0&q='+encodeURIComponent(addr),{signal:ac.signal})).json();
+  const f=(g.features||[])[0];if(!f||!f.geometry||(f.properties||{}).countrycode!=='US')return;const[lon,lat]=f.geometry.coordinates;
+  const q=new URLSearchParams({geometry:lon+','+lat,geometryType:'esriGeometryPoint',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'NBR_BEDROOMS,NBR_FULL_BATHS,SQFT_LIVING,YR_BLT,PROP_CLASS,SWIS_PRINT_KEY_ID,COUNTY_NAME',returnGeometry:'false',f:'json'});
+  const d=await(await fetch(REC_URL+'?'+q,{signal:ac.signal})).json();const a=d&&d.features&&d.features[0]&&d.features[0].attributes;if(!a||recFor!==addr)return;
+  const n=x=>{x=parseFloat(x);return x>0&&x<1e6?Math.round(x):''};
+  ST.rec={beds:n(a.NBR_BEDROOMS),baths:n(a.NBR_FULL_BATHS),sqft:n(a.SQFT_LIVING),yr:n(a.YR_BLT),type:PCLASS(a.PROP_CLASS),pid:String(a.SWIS_PRINT_KEY_ID||'').slice(0,40),county:String(a.COUNTY_NAME||'').slice(0,40)};
+  if(!$('result').hidden)render()}catch(e){}}
+function recNote(){const r=ST.rec;if(!r||!(r.beds||r.baths||r.sqft||r.yr))return'';
+ const bits=[r.beds&&r.beds+' bed',r.baths&&r.baths+' full bath',r.sqft&&r.sqft.toLocaleString('en-US')+' sq ft',r.yr&&'built '+r.yr].filter(Boolean).join(' · ');
+ return `<div class="gap"><b>From county records</b><p class="note" style="font-size:14.5px;margin-top:4px">${esc(bits)}${r.county?' ('+esc(r.county)+' County, NYS tax parcels)':''}. We fill these into your request. Fix anything that's off.</p>${r.beds&&r.beds<=5&&r.beds!==ST.beds?`<div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-usebeds="${r.beds}">Use ${r.beds} bedrooms</button></div>`:''}</div>`}
 function render(){
  const M=MK[ST.t],b=ST.beds,[lo,hi]=rangeFor(ST.t,b,ST.w);
  $('rAddr').textContent=ST.addr||'Your home';
  const one=Math.abs(hi-lo)<500;
  const range=one?'about '+m(lo):m(lo)+' – '+m(hi);
- const scaled=M.beds?'Bedroom figures come from AirROI (median) and BNBCalc (average).':'Sources here don\'t split by bedroom, so size is scaled from the market average. The Full Market Report fixes that with real comps.';
+ const scaled=M.beds?'Bedroom figures come from AirROI (median) and BNBCalc (average).':'Sources here don\'t split by bedroom, so size is scaled from the market average. Your free revenue analysis fixes that with real comps.';
  let gap='';const v=ST.l==='yes'?ST.rev:0;
  if(ST.l==='yes'&&v>0){const max=Math.max(hi,v)*1.12,p=x=>Math.min(100,x/max*100);
   const head=v<lo?'Likely earning less than it could':v<hi?'In the typical range, with room to grow':'Ahead of most similar homes';
@@ -397,15 +416,16 @@ function render(){
  ${gap}
  <p class="note" style="margin-top:14px">${M.one?'Only one source publishes this market, so treat it as a rough guide. ':''}${esc(scaled)}${ST.w!=='no'?' Lakefront and lake-access homes usually sit at the top of the local range, so the range is raised; that adjustment is a rule of thumb from local comps.':''}</p>
  <table style="margin-top:12px"><thead><tr><th>Source</th><th style="text-align:right">Figure</th></tr></thead><tbody>${M.src.map(s=>`<tr><td><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[0])}</a></td><td class="n">${esc(s[1])}</td></tr>`).join('')}</tbody></table>
- <div class="row"><button class="btn" type="button" data-tier="report">${ST.l==='yes'?'Get the Full Market Report':'Get the full report: short- vs. long-term'}</button><a class="btn ghost" href="${CAL}" target="_blank" rel="noopener">Book a 15-minute call</a></div>
- <div class="dsg"><p class="kick">Make it earn more</p><div class="row" style="margin-top:8px">${DESIGN.map(d=>`<button class="btn ghost" type="button" data-tier="${d.id}">${esc(d.name)}</button>`).join('')}</div></div>`;
+ ${recNote()}
+ <div class="row"><button class="btn" type="button" data-tier="free">Get my free revenue analysis</button><button class="btn ghost" type="button" data-tier="report">${ST.l==='yes'?'Revenue Maximizer Report ($149)':'Revenue Maximizer Report: short- vs. long-term'}</button><a class="btn ghost" href="${CAL}" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+ <div class="dsg"><p class="kick">Make it earn more</p><div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-tier="design">Redesign &amp; Restyle</button>${DESIGN.map(d=>`<button class="btn ghost" type="button" data-tier="${d.id}">${esc(d.name)}</button>`).join('')}</div></div>`;
  store.set('716own',ST);
 }
 function show(scroll){$('result').hidden=false;$('saveBand').hidden=false;render();if(scroll)$('result').scrollIntoView({behavior:'smooth',block:'start'})}
 const syncIn=()=>{$('bIn').value=ST.beds;$('tIn').value=ST.t;$('wIn').value=ST.w;$('lIn').value=ST.l;$('revL').hidden=ST.l!=='yes';if(ST.rev)$('rIn').value=ST.rev};
 $('check').addEventListener('submit',e=>{e.preventDefault();closeSug();const a=$('aIn').value.trim().slice(0,160);
  if(a.length<6){toast('Add your street address, town and state');$('aIn').focus();return}
- ST.addr=a;ST.beds=+$('bIn').value;const g=guess(a);if(g)ST.t=g;else toast('Pick the closest market below');syncIn();show(true)});
+ ST.addr=a;ST.beds=+$('bIn').value;const g=guess(a);if(g)ST.t=g;else toast('Pick the closest market below');syncIn();show(true);lookupRecords(a)});
 $('tIn').addEventListener('input',()=>{ST.t=$('tIn').value;render()});
 $('wIn').addEventListener('input',()=>{ST.w=$('wIn').value;render()});
 $('lIn').addEventListener('input',()=>{ST.l=$('lIn').value;$('revL').hidden=ST.l!=='yes';render()});
@@ -436,18 +456,24 @@ $('aIn').addEventListener('keydown',e=>{if($('aList').hidden)return;const n=SUG.
 $('aIn').addEventListener('blur',()=>setTimeout(closeSug,150));
 
 /* ===== prefill from the email link: ?address=...&beds=5&name=Jane&src=evl-dec ===== */
-let SRC='direct';
+let SRC='direct',NAME='';
 try{const q=new URLSearchParams(location.search);const a=(q.get('address')||'').slice(0,160),b=parseInt(q.get('beds'),10),nm=(q.get('name')||'').replace(/[^\p{L}\p{M} '.-]/gu,'').slice(0,40);
  SRC=(q.get('src')||q.get('utm_campaign')||'direct').replace(/[^\w-]/g,'').slice(0,40)||'direct';
- if(nm)$('hello').textContent=`${nm}, this one's for your home`;
+ NAME=nm;if(nm)$('hello').textContent=`${nm}, this one's for your home`;
  if(b>=1)ST.beds=Math.min(5,b);const ls=q.get('listed');if(ls==='yes'||ls==='no')ST.l=ls;
- if(a){$('aIn').value=a;ST.addr=a;const g=guess(a);if(g)ST.t=g;syncIn();show(false)}
+ if(a){$('aIn').value=a;ST.addr=a;const g=guess(a);if(g)ST.t=g;syncIn();show(false);lookupRecords(a)}
  else{const s=store.get('716own');if(s&&MK[s.t]){ST=Object.assign(ST,s);syncIn()}}
 }catch(e){}
 
 /* ===== forms: Tally (popup on the page; opens tally.so in a new tab if the popup script is blocked) ===== */
 const TALLY={snapshot:'jeBBk9',request:'2j44Db'};
-const TIER_TXT={report:'Full Market Report ($149)',design:'Design Reimagination ($397)',staging:'Virtual staging (quoted for your home)',consult:'Interior design consultation (quoted for your home)'};
+/* tier text must match the options of "Which report or service?" in the request form */
+const TIER_TXT={free:'Free Revenue Analysis',report:'Revenue Maximizer Report ($149)',design:'Redesign & Restyle ($397)'};
+const ASKED={staging:'Virtual staging (quoted for your home)',consult:'Interior design consultation (quoted for your home)'};
+/* field names are the request form's hidden fields; see owners-site/tally-field-map.md */
+function reqFields(tier,asked){const r=(ST.addr&&ST.rec)||{},est=ST.addr?LAST:'';
+ return{tier,site_address:ST.addr,site_bedrooms:ST.addr?ST.beds:'',site_full_baths:r.baths,site_sqft:r.sqft,site_year_built:r.yr,site_property_type:r.type,parcel_id:r.pid,records_source:r.pid?'NYS tax parcels'+(r.county?' ('+r.county+' County)':''):'',
+  site_listed:ST.l==='yes'?"Yes, it's live now":'',site_name:NAME,estimate:asked?('Asked for: '+asked+(est?'. '+est:'')):est,source:SRC}}
 (()=>{const sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.async=true;document.head.appendChild(sc)})();
 function openTally(id,fields){const f={};for(const[k,v] of Object.entries(fields))if(v!==''&&v!=null)f[k]=String(v).slice(0,300);
  try{if(window.Tally&&Tally.openPopup){Tally.openPopup(id,{layout:'modal',width:640,overlay:true,hiddenFields:f});return}}catch(e){}
@@ -463,9 +489,11 @@ $('dl').addEventListener('click',async e=>{const b=e.currentTarget,old=b.textCon
 
 /* ===== tiers and design services: open the request form with the choice, address and estimate filled in ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;const id=b.dataset.tier;
- if(id==='free'){$('aIn').focus();$('top').scrollIntoView({behavior:'smooth'});if($('aIn').value.trim())$('check').requestSubmit();return}
+ if(id==='free'&&!ST.addr){$('aIn').focus();$('top').scrollIntoView({behavior:'smooth'});if($('aIn').value.trim())$('check').requestSubmit();return}
+ if(ASKED[id]){openTally(TALLY.request,reqFields('',ASKED[id]));return}
  if(!TIER_TXT[id])return;
- openTally(TALLY.request,{tier:TIER_TXT[id],site_address:ST.addr,site_bedrooms:ST.addr?(ST.beds==5?'5+':ST.beds):'',estimate:ST.addr?LAST:'',source:SRC})});
+ openTally(TALLY.request,reqFields(TIER_TXT[id]))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-usebeds]');if(!b)return;ST.beds=Math.min(5,+b.dataset.usebeds);syncIn();render()});
 }
 </script>
 </body>
