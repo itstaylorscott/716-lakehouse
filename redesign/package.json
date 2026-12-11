@@ -1,0 +1,18 @@
+{
+  "name": "lynx-free-redesign",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Free home redesign intake, studio and report for Lynx Designs",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@netlify/blobs": "^11.1.0"
+  }
+}
