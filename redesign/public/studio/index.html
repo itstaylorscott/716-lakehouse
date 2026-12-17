@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Redesign studio · Lynx Designs</title>
+  <link rel="icon" href="/assets/lynx.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/studio/studio.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/studio/"><img src="/assets/lynx.png" alt="" width="48" height="36"><span>Redesign studio</span></a>
+      <button class="btn ghost hidden" id="logout" type="button">Sign out</button>
+    </header>
+
+    <main id="login" class="hidden narrow">
+      <h1>Sign in</h1>
+      <form id="login-form">
+        <label for="pw">Studio password</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <p class="cta-row"><button class="btn" type="submit">Sign in</button></p>
+        <p id="login-msg" class="error" role="alert"></p>
+      </form>
+    </main>
+
+    <main id="list" class="hidden">
+      <div class="toolbar"><h2>Redesign requests</h2><label class="small"><input type="checkbox" id="show-done"> Show delivered</label></div>
+      <p class="muted small">Sorted by due date. The 3-day clock starts when the form is sent.</p>
+      <table class="list">
+        <thead><tr><th>Due</th><th>Client</th><th>Spaces</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="muted hidden">No requests yet.</p>
+    </main>
+
+    <main id="detail" class="hidden"></main>
+  </div>
+</body>
+</html>
